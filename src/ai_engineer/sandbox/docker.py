@@ -42,27 +42,7 @@ class DockerSandbox:
         if not await self.available():
             raise SandboxUnavailable("Docker daemon is unavailable")
         safe_command = self.command_filter.parse(command)
-        args = [
-            "docker",
-            "run",
-            "--rm",
-            "--network=none",
-            "--read-only",
-            "--cap-drop=ALL",
-            "--security-opt=no-new-privileges",
-            f"--user={os.getuid()}:{os.getgid()}",
-            "--cpus=1.0",
-            f"--memory={self.limits.memory_mb}m",
-            f"--pids-limit={self.limits.process_count}",
-            "--tmpfs=/tmp:rw,noexec,nosuid,size=128m",
-            "--mount",
-            f"type=bind,src={self.workspace},dst=/workspace,rw",
-            "--workdir=/workspace",
-            "--env=HOME=/tmp/home",
-            "--env=PYTHONDONTWRITEBYTECODE=1",
-            self.image,
-            *safe_command,
-        ]
+        args = self._container_arguments(safe_command)
         started = time.monotonic()
         process = await asyncio.create_subprocess_exec(
             *args, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE
@@ -81,3 +61,26 @@ class DockerSandbox:
             duration_seconds=time.monotonic() - started,
             sandbox_backend=self.name,
         )
+
+    def _container_arguments(self, safe_command: list[str]) -> list[str]:
+        return [
+            "docker",
+            "run",
+            "--rm",
+            "--network=none",
+            "--read-only",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            f"--user={os.getuid()}:{os.getgid()}",
+            "--cpus=1.0",
+            f"--memory={self.limits.memory_mb}m",
+            f"--pids-limit={self.limits.process_count}",
+            "--tmpfs=/tmp:rw,noexec,nosuid,size=128m",
+            "--mount",
+            f"type=bind,source={self.workspace},target=/workspace",
+            "--workdir=/workspace",
+            "--env=HOME=/tmp/home",
+            "--env=PYTHONDONTWRITEBYTECODE=1",
+            self.image,
+            *safe_command,
+        ]

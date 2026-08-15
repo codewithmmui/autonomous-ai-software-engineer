@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from ai_engineer.core.exceptions import CommandRejected, PathViolation
+from ai_engineer.sandbox.docker import DockerSandbox
 from ai_engineer.security.command_filter import CommandFilter
 from ai_engineer.security.filesystem_guard import FilesystemGuard
 from ai_engineer.security.policy import DeterministicSecurityReviewer, PromptBoundary
@@ -93,3 +94,15 @@ def test_security_reviewer_blocks_dynamic_execution() -> None:
     result = DeterministicSecurityReviewer().review(patch)
     assert result.status == "fail"
     assert any(finding.rule_id == "dynamic-eval" for finding in result.findings)
+
+
+def test_docker_command_uses_hardened_valid_bind_mount(tmp_path: Path) -> None:
+    arguments = DockerSandbox(tmp_path, "sandbox:test")._container_arguments(
+        ["python", "-m", "pytest", "-q"]
+    )
+    mount = arguments[arguments.index("--mount") + 1]
+    assert mount == f"type=bind,source={tmp_path.resolve()},target=/workspace"
+    assert "--network=none" in arguments
+    assert "--read-only" in arguments
+    assert "--cap-drop=ALL" in arguments
+    assert all(item != "rw" and not item.endswith(",rw") for item in arguments)

@@ -19,8 +19,7 @@ SLICE_PATCH = '''diff --git a/src/sample_app/pagination.py b/src/sample_app/pagi
 VALIDATION_PATCH = '''diff --git a/src/sample_app/pagination.py b/src/sample_app/pagination.py
 --- a/src/sample_app/pagination.py
 +++ b/src/sample_app/pagination.py
-@@ -8,6 +8,8 @@ T = TypeVar("T")
-
+@@ -9,5 +9,7 @@
  def paginate(items: Sequence[T], page: int, page_size: int) -> list[T]:
      """Return one one-based page of items."""
 +    if page < 1:

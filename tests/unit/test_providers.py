@@ -8,9 +8,11 @@ from ai_engineer.core.config import Settings
 from ai_engineer.core.exceptions import MalformedModelOutput, ProviderError, ProviderUnavailable
 from ai_engineer.llm.anthropic_provider import AnthropicProvider
 from ai_engineer.llm.base import LLMRequest
+from ai_engineer.llm.deterministic_provider import SLICE_PATCH, VALIDATION_PATCH
 from ai_engineer.llm.factory import router_factory
 from ai_engineer.llm.local_provider import LocalProvider
 from ai_engineer.llm.openai_provider import OpenAIProvider
+from ai_engineer.repository.git import GitClient
 
 
 def request() -> LLMRequest:
@@ -130,3 +132,20 @@ def test_model_routes_load_stage_specific_provider(tmp_path: Path) -> None:
     analyzer = router.for_stage("task_analyzer")
     assert analyzer.name == "local"
     assert analyzer.model == "planner-local"
+
+
+@pytest.mark.asyncio
+async def test_deterministic_demo_patches_apply_in_sequence(tmp_path: Path) -> None:
+    target = tmp_path / "src" / "sample_app" / "pagination.py"
+    target.parent.mkdir(parents=True)
+    target.write_text(
+        Path("examples/sample_buggy_repo/src/sample_app/pagination.py").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    git = GitClient(tmp_path)
+    await git.initialize_baseline()
+    await git.apply_patch(SLICE_PATCH)
+    await git.apply_patch(VALIDATION_PATCH)
+    content = target.read_text(encoding="utf-8")
+    assert "page must be at least 1" in content
+    assert "start + page_size - 1" not in content
