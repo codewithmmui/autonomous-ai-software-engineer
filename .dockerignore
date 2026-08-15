@@ -1,0 +1,10 @@
+.git
+.github
+.venv
+artifacts
+.ai-engineer
+__pycache__
+*.pyc
+*.db
+.env
+htmlcov

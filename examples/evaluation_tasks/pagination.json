@@ -1,0 +1,11 @@
+{
+  "id": "pagination-boundary-001",
+  "repository": "examples/sample_buggy_repo",
+  "task_file": "examples/sample_issue.md",
+  "visible_test_command": ["python", "-m", "pytest", "-q"],
+  "expected_behavior": [
+    "full pages contain page_size items",
+    "page values below one raise ValueError"
+  ],
+  "credentials_required": false
+}

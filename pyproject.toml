@@ -1,0 +1,106 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "autonomous-ai-software-engineer"
+version = "1.0.0"
+description = "Evidence-driven autonomous software engineering with isolated execution and deterministic evaluation"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "MOHD MUJAHID UL ISLAM" }]
+keywords = ["agentic-ai", "coding-agent", "llm", "software-engineering", "sandbox"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3.12",
+  "Typing :: Typed",
+]
+dependencies = [
+  "fastapi>=0.115,<1",
+  "httpx>=0.27,<1",
+  "pathspec>=0.12,<1",
+  "prometheus-client>=0.21,<1",
+  "pydantic>=2.9,<3",
+  "pydantic-settings>=2.5,<3",
+  "PyYAML>=6.0.2,<7",
+  "structlog>=24.4,<26",
+  "typer>=0.15,<1",
+  "uvicorn[standard]>=0.30,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "bandit>=1.8,<2",
+  "coverage[toml]>=7.6,<8",
+  "mypy>=1.13,<2",
+  "pip-audit>=2.7,<3",
+  "pre-commit>=4,<5",
+  "pytest>=9.0.3,<10",
+  "pytest-asyncio>=1,<2",
+  "pytest-cov>=6,<7",
+  "ruff>=0.8,<1",
+  "types-PyYAML>=6.0.12,<7",
+]
+
+[project.scripts]
+ai-engineer = "ai_engineer.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_engineer"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"prompts" = "ai_engineer/prompts"
+
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers --strict-config"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = [
+  "integration: tests crossing module boundaries",
+  "e2e: end-to-end workflow tests",
+  "docker: requires a running Docker daemon",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["ai_engineer"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 80
+exclude_also = [
+  "if TYPE_CHECKING:",
+  "if __name__ == .__main__.:",
+  "raise NotImplementedError",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "S", "SIM", "RUF"]
+ignore = ["S101", "ASYNC240", "UP046", "UP047"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S108", "S607"]
+"examples/**" = ["S101"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["ai_engineer"]
+warn_unreachable = true
+plugins = []
+
+[[tool.mypy.overrides]]
+module = ["prometheus_client.*", "pathspec.*"]
+ignore_missing_imports = true

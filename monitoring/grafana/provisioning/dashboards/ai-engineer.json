@@ -1,0 +1,22 @@
+{
+  "annotations": {"list": []},
+  "editable": false,
+  "panels": [
+    {"type": "stat", "title": "Active runs", "gridPos": {"h": 6, "w": 4, "x": 0, "y": 0}, "targets": [{"expr": "active_runs"}]},
+    {"type": "stat", "title": "Run success rate", "gridPos": {"h": 6, "w": 5, "x": 4, "y": 0}, "targets": [{"expr": "sum(rate(agent_runs_completed_total[5m])) / clamp_min(sum(rate(agent_runs_total[5m])), 0.000001)"}]},
+    {"type": "timeseries", "title": "Average run duration", "gridPos": {"h": 8, "w": 8, "x": 9, "y": 0}, "targets": [{"expr": "rate(agent_run_duration_seconds_sum[5m]) / clamp_min(rate(agent_run_duration_seconds_count[5m]), 0.000001)"}]},
+    {"type": "timeseries", "title": "LLM calls by stage", "gridPos": {"h": 8, "w": 7, "x": 17, "y": 0}, "targets": [{"expr": "sum by (stage) (rate(llm_requests_total[5m]))", "legendFormat": "{{stage}}"}]},
+    {"type": "timeseries", "title": "Tool calls", "gridPos": {"h": 8, "w": 8, "x": 0, "y": 8}, "targets": [{"expr": "sum by (tool, status) (rate(tool_calls_total[5m]))", "legendFormat": "{{tool}} {{status}}"}]},
+    {"type": "timeseries", "title": "Repairs and tests", "gridPos": {"h": 8, "w": 8, "x": 8, "y": 8}, "targets": [{"expr": "rate(repair_attempts_total[5m])", "legendFormat": "repairs"}, {"expr": "sum by (status) (rate(test_runs_total[5m]))", "legendFormat": "tests {{status}}"}]},
+    {"type": "timeseries", "title": "Agent failures", "gridPos": {"h": 8, "w": 8, "x": 16, "y": 8}, "targets": [{"expr": "rate(agent_runs_failed_total[5m])"}]}
+  ],
+  "refresh": "15s",
+  "schemaVersion": 40,
+  "tags": ["agentic-ai", "sre"],
+  "templating": {"list": []},
+  "time": {"from": "now-6h", "to": "now"},
+  "timezone": "browser",
+  "title": "Autonomous AI Software Engineer",
+  "uid": "ai-engineer-overview",
+  "version": 1
+}

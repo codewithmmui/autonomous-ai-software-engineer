@@ -1,0 +1,28 @@
+models:
+  analyzer:
+    provider: openai
+    model: gpt-5
+  repository_explorer:
+    provider: openai
+    model: gpt-5
+  planner:
+    provider: openai
+    model: gpt-5
+  coder:
+    provider: openai
+    model: gpt-5
+  debugger:
+    provider: openai
+    model: gpt-5
+  reviewer:
+    provider: openai
+    model: gpt-5
+  security:
+    provider: openai
+    model: gpt-5
+
+provider_defaults:
+  timeout_seconds: 120
+  max_output_tokens: 12000
+  temperature: 0
+  retries: 2

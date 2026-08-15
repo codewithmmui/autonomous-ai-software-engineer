@@ -1,0 +1,25 @@
+sandbox:
+  backend: auto
+  image: ai-engineer-sandbox:1.0.0
+  network: none
+  read_only_root: true
+  cpu_limit: 1.0
+  memory_mb: 768
+  pids_limit: 128
+  command_timeout_seconds: 300
+  allowed_commands:
+    - pytest
+    - python -m pytest
+    - python -m ruff
+    - python -m mypy
+    - ruff
+    - mypy
+    - npm test
+    - npm run lint
+    - npm run typecheck
+    - go test
+    - go vet
+    - cargo test
+    - cargo clippy
+    - git diff
+    - git status

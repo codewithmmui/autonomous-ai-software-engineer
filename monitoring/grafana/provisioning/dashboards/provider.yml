@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: AI Engineer
+    orgId: 1
+    folder: Autonomous AI Engineer
+    type: file
+    disableDeletion: true
+    editable: false
+    options:
+      path: /etc/grafana/provisioning/dashboards

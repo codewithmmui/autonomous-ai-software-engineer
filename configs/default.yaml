@@ -1,0 +1,21 @@
+service:
+  name: autonomous-ai-software-engineer
+  log_level: INFO
+  max_concurrent_runs: 2
+
+storage:
+  database_url: sqlite:///artifacts/ai-engineer.db
+  artifacts_dir: artifacts/runs
+
+budgets:
+  max_agent_steps: 30
+  max_model_calls: 15
+  max_repair_attempts: 3
+  max_execution_seconds: 600
+  max_context_tokens: 50000
+
+repository:
+  max_file_bytes: 524288
+  max_files: 10000
+  recent_commit_count: 10
+  excluded_names: [.git, .env, node_modules, dist, build, __pycache__, .venv]

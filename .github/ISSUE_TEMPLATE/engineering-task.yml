@@ -1,0 +1,31 @@
+name: Engineering task
+description: Submit a bounded repository engineering task
+title: "[Task]: "
+labels: [engineering-task]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe observable current and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: "- [ ] Observable, testable criterion"
+    validations:
+      required: true
+  - type: input
+    id: tests
+    attributes:
+      label: Test command
+      placeholder: python -m pytest -q
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Expected risk
+      options: [Low, Medium, High]
+    validations:
+      required: true

@@ -1,0 +1,12 @@
+evaluation:
+  ready_threshold: 0.78
+  weights:
+    tests: 0.35
+    static_analysis: 0.15
+    security: 0.20
+    reviewer: 0.20
+    minimality: 0.10
+  hard_gates:
+    tests_must_pass: true
+    critical_security_findings: 0
+    patch_must_be_nonempty: true
