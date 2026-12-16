@@ -4,6 +4,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
+# Pull the patched Debian packages: the base image lags behind security updates and
+# the CI image scan fails on fixable HIGH findings.
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN groupadd --gid 10001 sandbox \
     && useradd --uid 10001 --gid sandbox --create-home --shell /usr/sbin/nologin sandbox \
     && python -m pip install --no-cache-dir pytest==9.1.1 ruff==0.16.3 mypy==1.19.1

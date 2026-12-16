@@ -14,6 +14,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     AI_ENGINEER_DATABASE_URL=sqlite:////data/ai-engineer.db \
     AI_ENGINEER_ARTIFACTS_DIR=/data/runs
 
+# Pull the patched Debian packages: the base image lags behind security updates and
+# the CI image scan fails on fixable HIGH findings.
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN groupadd --gid 10001 app \
     && useradd --uid 10001 --gid app --create-home --shell /usr/sbin/nologin app \
     && mkdir -p /data /repositories \
